@@ -1,0 +1,706 @@
+* {
+  padding: 0;
+  margin: 0;
+  text-align: center;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  overflow: -moz-scrollbars-none;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  overflow: auto;
+}
+main,
+header {
+  float: right;
+  width: 92vw;
+}
+#streakDetails {
+  border-radius: 7px;
+  border-width: 2px;
+  width: 1.5em;
+  height: 1.5em;
+  position: absolute;
+  margin-left: 0;
+  line-height: 1.3em;
+}
+#widgetButton {
+  line-height: 1.3em;
+  border-radius: 7px;
+  border-width: 2px;
+  width: 1.5em;
+  height: 1.5em;
+  position: absolute;
+  margin-left: 0;
+  margin-top: 2em;
+}
+#streakDisplay {
+  border-radius: 7px;
+  border-width: 2px;
+  width: 1.5em;
+  height: 3em;
+  position: absolute;
+  margin-left: 0;
+  line-height: 1.3em;
+  margin-top: 2em;
+  flex-wrap: wrap;
+}
+.timeText {
+  font-size: 25px;
+}
+#repairWarning {
+  color: #9c0404;
+  display: none;
+}
+a {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+nav {
+  float: left;
+  height: calc(100vh - 1.75em);
+  width: 1.75em;
+  border-width: 3px;
+  border-style: solid;
+  border-radius: 7px;
+  display: flex;
+  align-content: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.5em;
+}
+.navItem {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  border-width: 2px;
+  font-weight: bold;
+  border-style: solid;
+  border-radius: 7px;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+.navItem:hover {
+  text-decoration: none;
+  font-weight: bolder;
+}
+.dateInput {
+  border: none;
+  background: transparent;
+}
+.dateInput::-webkit-datetime-edit {
+  display: none;
+}
+.dateInput::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  width: 15px;
+  height: 15px;
+}
+#streakDetailsDiv
+{
+  position: absolute;
+  top: 2.05em;
+  width: 0%;
+  height: 0%;
+  border-radius: 7px;
+  transition: height 0.5s, width 0.5s;
+}
+textarea {
+  width: 34vw;
+  height: 34vw;
+}
+textarea::placeholder {
+  color: gray;
+}
+footer {
+  padding: 0.25em;
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: calc(100% - 0.85em);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 0.75em;
+  border-width: 3px;
+  border-style: solid;
+  border-radius: 7px;
+}
+footer p {
+  font-size: 16px;
+  font-weight: bold;
+  padding-left: 0.5em;
+  padding-right: 0.5em;
+  height: 1em;
+}
+button,
+#fileSelect,
+.checkBox {
+  cursor: pointer;
+  border: 1px solid;
+  margin: 0px;
+  border-radius: 10px;
+}
+button,
+#fileSelect {
+  font-size: 0.9em;
+  margin-top: 0.1em;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.1s;
+}
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 2px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+#fileSelect:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+#fileSelect:active {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 2px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+#notesInput {
+  border-radius: 1.5em;
+  resize: none;
+}
+.listItem {
+  font-size: 17.5px;
+}
+.checkBox {
+  width: 15px;
+  height: 15px;
+}
+
+@media (prefers-color-scheme: dark)
+{
+  * {
+    color: #a9d9eb;
+  }
+  body {
+    background-color: #021419;
+  }
+  nav,
+  footer {
+    background-color: #03263e;
+    border-color: #081a27;
+    color: #c7ddff;
+    box-shadow: 1px 1px #040f19;
+    box-shadow: inset 0 1px 0 0 #05324f;
+  }
+  header {
+    color: #c7ddff;
+  }
+  label {
+    color: #a9d9eb;
+  }
+  .navItem,
+  footer p {
+    background-color: #03263e;
+    color: #c7ddff;
+  }
+  #fileSelect {
+    border: 1px solid #4773b3;
+  }
+  #currentPage {
+    background-color: #0e4a75;
+  }
+  #currentPage:hover {
+    text-decoration: none;
+  }
+  #streakDisplay,
+  #streakDetails,
+  #widgetButton {
+    border-color: #1d82a7;
+  }
+  .navItem {
+    border-color: #1d82a7;
+  }
+  .timeText {
+    color: #a9d9eb;
+  }
+  #streakDetailsDiv
+  {
+    color: #c7ddff;
+    background-color: #062134;
+    border-color: #c7ddff;
+  }
+  button {
+    background-color: #0e4a75;
+    color: #c7ddff;
+    border: 1px solid #4773b3;
+    box-shadow: 1px 1px #08385a;
+    box-shadow: inset 0 1px 0 0 #135584;
+  }
+  #fileSelect {
+    background-color: #0e4a75;
+    color: #c7ddff;
+    border: 1px solid #4773b3;
+    box-shadow: 1px 1px #08385a;
+    box-shadow: inset 0 1px 0 0 #135584;
+  }
+  #chosenSong {
+    color: #a9d9eb;
+  }
+  #notesInput {
+    color: #c7ddff;
+    background-color: #062134;
+    border-color: #c7ddff;
+    outline-color: #c7ddff;
+  }
+  #notesInput::placeholder
+  {
+    color: #c7ddff;
+  }
+  
+}
+
+@media (prefers-color-scheme: light) {
+  * {
+    color: #d6933c;
+  }
+  body {
+    background-color: #fff1e5;
+  }
+  nav,
+  footer {
+    background-color: #f7c673;
+    border-color: #fbd49e;
+    color: #d6933c;
+  }
+  .navItem,
+  footer p {
+    background-color: #f7c673;
+    color: #ba7111;
+  }
+  #fileSelect {
+    border: 1px solid black;
+  }
+  #currentPage {
+    background-color: #fce5bd;
+  }
+  #currentPage:hover {
+    text-decoration: none;
+  }
+  #streakDisplay,
+  #streakDetails,
+  #widgetButton {
+    border-color: #fbd49e;
+  }
+  .navItem {
+    border-color: #fbd49e;
+  }
+  .timeText {
+    color: #d6933c;
+  }
+  #streakDetailsDiv
+  {
+    color: #ba7111;
+    background-color: #fce5bd;
+    border-color: #ba7111;
+  }
+  button {
+    background-color: #fce5bd;
+    color: #d6933c;
+    border: 1px solid #f1c182;
+  }
+  label {
+    color: #d6933c;
+  }
+  #fileSelect {
+    background-color: #fce5bd;
+    border: 1px solid #f1c182;
+  }
+  #chosenSong {
+    color: #d6933c;
+  }
+  #notesInput {
+    color: #ba7111;
+    background-color: #fce5bd;
+    border-color: #ba7111;
+    outline-color: #ba7111;
+  }
+  #notesInput::placeholder
+  {
+    color: #ba7111;
+  }
+}
+
+@media (min-width: 1025px) {
+  /*Laptop/Desktops*/
+  nav {
+    float: left;
+    height: calc(100vh - 1.75em);
+    width: 1.75em;
+    border-width: 3px;
+    border-style: solid;
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.5em;
+  }
+  .navItem {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    border-width: 2px;
+    font-weight: bold;
+    border-style: solid;
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+  }
+  main,
+  header {
+    float: right;
+    width: 92vw;
+  }
+  button,
+  #fileSelect,
+  .checkBox {
+    cursor: pointer;
+    border: 1px solid;
+    margin: 0px;
+    border-radius: 6px;
+    height: 2em;
+  }
+  button,
+  #fileSelect {
+    font-size: 0.9em;
+    margin-top: 0.1em;
+  }
+  footer {
+    padding: 0.25em;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    margin-left: 1px;
+    width: calc(100% - 0.85em);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 0.75em;
+  }
+  #streakDetails {
+    border-radius: 7px;
+    border-width: 2px;
+    width: 1.5em;
+    height: 1.5em;
+    position: absolute;
+    margin-left: 0;
+    line-height: 0em;
+  }
+  #streakDisplay {
+    border-radius: 7px;
+    border-width: 2px;
+    width: 1.5em;
+    height: 3em;
+    position: absolute;
+    margin-left: 0;
+    line-height: 1.3em;
+    bottom: 2.3em;
+    margin-bottom: 2em;
+  }
+  .timeText {
+    font-size: 30px;
+  }
+  .listItem {
+    font-size: 17.5px;
+  }
+  .checkBox {
+    width: 15px;
+    height: 15px;
+  }
+  .dateInput::-webkit-calendar-picker-indicator {
+    width: 15px;
+    height: 15px;
+  }
+  .navItem:hover {
+    text-shadow: 1px 1px;
+    font-weight: bolder;
+  }
+  textarea {
+    width: 34vw;
+    height: 34vw;
+  }
+}
+@media (max-width: 1024px) {
+  /*Tablets*/
+  nav {
+    float: left;
+    display: flex;
+    width: 99vw;
+    height: 1.75em;
+    margin-top: 0;
+    margin-bottom: 0;
+    align-items: center;
+    justify-content: center;
+  }
+  .navItem {
+    writing-mode: horizontal-tb;
+    text-orientation: sideways;
+    padding-left: 0.25em;
+    padding-right: 0.25em;
+    margin-left: 0.5em;
+    margin-right: 0.5em;
+  }
+  main,
+  header {
+    float: none;
+    width: 99.7vw;
+    align-items: center;
+    justify-content: center;
+  }
+  button {
+    padding-top: 0;
+    height: 2em;
+    font-size: 15px;
+    align-items: center;
+    justify-content: center;
+  }
+  #fileSelect {
+    padding-top: 0.41em;
+    padding-bottom: 0.5em;
+    height: 1em;
+    font-size: 15px;
+    align-items: center;
+    justify-content: center;
+  }
+  #streakDetails {
+    border-radius: 7px;
+    border-width: 2px;
+    width: 1.5em;
+    height: 1.5em;
+    position: absolute;
+    margin-left: 96vw;
+    line-height: 0em;
+  }
+  #streakDisplay {
+    border-radius: 7px;
+    border-width: 2px;
+    width: 3em;
+    height: 1.5em;
+    position: absolute;
+    margin-right: 91.5vw;
+    line-height: 1.3em;
+    margin-top: 0;
+  }
+  footer {
+    font-size: 17.5px;
+  }
+  .timeText {
+    display: flex;
+    font-size: 35px;
+  }
+  .listItem {
+    font-size: 20px;
+  }
+  .checkBox {
+    width: 17.5px;
+    height: 17.5px;
+  }
+  .dateInput::-webkit-calendar-picker-indicator {
+    width: 17.5px;
+    height: 17.5px;
+  }
+  .navItem:hover {
+    text-decoration: underline;
+    font-weight: bolder;
+  }
+  textarea {
+    font-size: 20px;
+    width: 65vw;
+    height: 65vw;
+  }
+}
+@media (max-width: 768px) {
+  /*Mobile*/
+  nav {
+    float: left;
+    display: flex;
+    width: 99vw;
+    height: 1.75em;
+    margin-top: 0;
+    margin-bottom: 0;
+    align-items: center;
+    justify-content: center;
+  }
+  .navItem {
+    writing-mode: horizontal-tb;
+    text-orientation: sideways;
+    padding-left: 0.25em;
+    padding-right: 0.25em;
+    margin-left: 0.5em;
+    margin-right: 0.5em;
+    font-size: 17.5px;
+  }
+  main,
+  header {
+    float: none;
+    width: 99.7vw;
+    align-items: center;
+    justify-content: center;
+  }
+  button {
+    padding-top: 0;
+    height: 2em;
+    font-size: 15px;
+    align-items: center;
+    justify-content: center;
+  }
+  #fileSelect {
+    padding-top: 0.41em;
+    padding-bottom: 0.5em;
+    height: 1em;
+    font-size: 15px;
+    align-items: center;
+    justify-content: center;
+  }
+  #streakDetails {
+    border-radius: 7px;
+    border-width: 2px;
+    width: 1.5em;
+    height: 1.5em;
+    position: absolute;
+    margin-left: 94vw;
+    line-height: 0em;
+  }
+  #streakDisplay {
+    border-radius: 7px;
+    border-width: 2px;
+    width: 3em;
+    height: 1.5em;
+    position: absolute;
+    margin-right: 90.5vw;
+    line-height: 1.3em;
+    margin-top: 0;
+  }
+  footer {
+    font-size: 17.5px;
+  }
+  .timeText {
+    display: flex;
+    font-size: 35px;
+  }
+  .listItem {
+    font-size: 20px;
+  }
+  .checkBox {
+    width: 17.5px;
+    height: 17.5px;
+  }
+  .dateInput::-webkit-calendar-picker-indicator {
+    width: 17.5px;
+    height: 17.5px;
+  }
+  .navItem:hover {
+    text-decoration: underline;
+    font-weight: bolder;
+  }
+  textarea {
+    font-size: 17.5px;
+    width: 65vw;
+    height: 65vw;
+  }
+}
+@media (max-width: 450px) {
+  /*Small Mobile*/
+  nav {
+    float: left;
+    display: flex;
+    width: 99vw;
+    height: 1.75em;
+    margin-top: 0;
+    margin-bottom: 0;
+    align-items: center;
+    justify-content: center;
+  }
+  .navItem {
+    writing-mode: horizontal-tb;
+    text-orientation: sideways;
+    padding-left: 0.25em;
+    padding-right: 0.25em;
+    margin-left: 0.5em;
+    margin-right: 0.5em;
+    font-size: 17.5px;
+  }
+  main,
+  header {
+    float: none;
+    width: 99.7vw;
+    align-items: center;
+    justify-content: center;
+  }
+  button {
+    padding-top: 0;
+    height: 2em;
+    font-size: 15px;
+    align-items: center;
+    justify-content: center;
+  }
+  #fileSelect {
+    padding-top: 0.41em;
+    padding-bottom: 0.5em;
+    height: 1em;
+    font-size: 15px;
+    align-items: center;
+    justify-content: center;
+  }
+  #streakDetails {
+    border-radius: 7px;
+    border-width: 2px;
+    width: 1.5em;
+    height: 1.5em;
+    position: absolute;
+    margin-left: 92vw;
+    line-height: 1.3em;
+  }
+  #streakDisplay {
+    border-radius: 7px;
+    border-width: 2px;
+    width: 3em;
+    height: 1.5em;
+    position: absolute;
+    margin-right: 85.5vw;
+    line-height: 1.3em;
+    margin-top: 0;
+  }
+  footer {
+    font-size: 17.5px;
+  }
+  .timeText {
+    display: flex;
+    font-size: 35px;
+  }
+  .listItem {
+    font-size: 20px;
+  }
+  .checkBox {
+    width: 17.5px;
+    height: 17.5px;
+  }
+  .dateInput::-webkit-calendar-picker-indicator {
+    width: 17.5px;
+    height: 17.5px;
+  }
+  .navItem:hover {
+    text-decoration: underline;
+    font-weight: bolder;
+  }
+  textarea {
+    font-size: 17.5px;
+    width: 65vw;
+    height: 65vw;
+  }
+}

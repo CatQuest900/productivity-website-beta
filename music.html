@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/stylesheets/neoui.css" />
+    <link rel="icon" type="image/x-icon" href="/images/favicon1.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+    />
+    <title>Productivity Webpage</title>
+  </head>
+  <body>
+    <nav id="nav">
+      <a href="index.html" class="navItem">Clock</a>
+      <p class="navItem" id="currentPage">Sounds</p>
+      <a href="notes.html" class="navItem">Tasks</a>
+      <a href="timer.html" class="navItem">Timer</a>
+      <button type="button" id="streakDetails" onclick="viewStreakInfo();">
+        ≣
+      </button>
+      <p class="fa fa-circle-exclamation" id="repairWarning"></p>
+      <button type="button" id="streakDisplay">
+        1 <span id="streakFlame">&#128293;&#xFE0E;</span>
+      </button>
+    </nav>
+    <div id="streakDetailsDiv" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center">
+        <p>Productivity Streak Length: </p>
+        <p id="streakLengthText">0</p>
+        <div style="flex-basis:100%; height: 0"></div>
+        <p>Average Tasks Completed: </p>
+        <p id="streakTasksText">0</p>
+        <div style="flex-basis:100%; height: 0"></div>
+        <p>Average Time Spent Productive: </p>
+        <p id="streakTimeText">0</p>
+        <div style="flex-basis:100%; height: 0"></div>
+        <p>Average Sessions Per Day: </p>
+        <p id="streakSessionText">0</p>
+    </div>
+    <header id="header">
+      <h1>Soundscapes</h1>
+    </header>
+    <main id="main">
+      <p></p>
+      <button style="width: 4em" type="button" onclick="selectSong('Rain');">
+        Rain
+      </button>
+      <button style="width: 4em" type="button" onclick="selectSong('River');">
+        River
+      </button>
+      <button
+        style="width: 8em"
+        type="button"
+        onclick="selectSong('White Noise');"
+      >
+        White Noise
+      </button>
+      <p></p>
+      <button
+        style="width: 16.5em"
+        type="button"
+        id="musicButton"
+        onclick="musicControl();"
+      >
+        Start
+      </button>
+      <p></p>
+      <span id="chosenSong">Current Soundscape: Rain</span>
+    </main>
+    <footer id="footer">
+      <p>&copy 2026 Ayden M. All rights reserved.</p>
+    </footer>
+    <script src="/scripts/music.js"></script>
+  </body>
+</html>
