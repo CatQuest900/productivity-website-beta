@@ -415,7 +415,7 @@ function musicControl() {
         music.src.split("/").pop() != "Rain.mp3" &&
         typeof music !== undefined
       ) {
-        music = new Audio("../music/Rain.mp3");
+        music = new Audio("./music/Rain.mp3");
         music.loop = true;
       }
       music.play();
@@ -425,7 +425,7 @@ function musicControl() {
         music.src.split("/").pop() != "River.mp3" &&
         typeof music !== undefined
       ) {
-        music = new Audio("../music/River.mp3");
+        music = new Audio("./music/River.mp3");
         music.loop = true;
       }
       music.play();
@@ -435,7 +435,7 @@ function musicControl() {
         music.src.split("/").pop() != "White Noise.mp3" &&
         typeof music !== undefined
       ) {
-        music = new Audio("../music/White Noise.mp3");
+        music = new Audio("./music/White Noise.mp3");
         music.loop = true;
       }
       music.play();
