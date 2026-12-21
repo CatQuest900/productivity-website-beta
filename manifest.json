@@ -10,8 +10,8 @@
     "orientation": "portrait",
     "icons": [
         {
-            "src": "appimages/128.jpg",
-            "sizes": "128x128"
+            "src": "appimages/180.jpg",
+            "sizes": "180x180"
         },
 	{
 	    "src": "appimages/512.jpg",
