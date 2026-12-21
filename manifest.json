@@ -1,0 +1,17 @@
+{
+    "name": "Productivity Plus",
+    "short_name": "Prod+",
+    "theme_color": "#c7ddff",
+    "background_color": "#03263e",
+    "display": "standalone",
+    "scope": "/",
+    "start_url": "https://catquest900.github.io/productivity-website-beta/",
+    "description": "Productivity Web App",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "https://catquest900.github.io/productivity-website-beta/images/appicon.jpg",
+            "sizes": "512x512"
+        }
+    ]
+}
