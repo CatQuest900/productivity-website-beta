@@ -10,7 +10,7 @@
     "orientation": "portrait",
     "icons": [
         {
-            "src": "https://catquest900.github.io/productivity-website-beta/images/appicon.jpg",
+            "src": "./images/appicon.jpg",
             "sizes": "512x512"
         }
     ]
