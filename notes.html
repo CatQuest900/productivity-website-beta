@@ -10,15 +10,17 @@
 </head>
 <body>
     <nav id="nav">
-        <a href="index.html" class="navItem">Clock</a>
-        <a href="music.html" class="navItem">Sounds</a>
-        <p class="navItem" id="currentPage">Tasks</p>
-        <a href="timer.html" class="navItem">Timer</a>
+        <a href="index.html" class="navItem" ><span style="filter: grayscale(100%)">&#x1F552;&#xFE0E;</span></a>
+        <a href="music.html" class="navItem" style="height: 1.4em;"><span style="filter: grayscale(100%);" >&#x266B;&#xFE0E;</span></a>
+        <p id="currentPage"  class="navItem" style="height: 1.4em;"><img style="width:1em; height: 1.1em; margin-top: 0.15em; filter: brightness(0) invert(100%)" src="appimages/512-greyscale.png"></p>
+        <a href="timer.html" class="navItem"><span style="filter: grayscale(100%);">&#x23F0;&#xFE0E;</span></a>
         <button type="button" id="streakDetails" onclick="viewStreakInfo();">
           ≣
         </button>
         <p class="fa fa-circle-exclamation" id="repairWarning"></p>
-        <button type="button" id="streakDisplay">1 <span id="streakFlame">&#128293;&#xFE0E;</span></button>
+        <button type="button" id="streakDisplay">
+            1 <span id="streakFlame" style="filter: grayscale(100%)">&#128293;&#xFE0E;</span>
+        </button>
     </nav>
     <div id="streakDetailsDiv" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center">
         <p>Productivity Streak Length: </p>

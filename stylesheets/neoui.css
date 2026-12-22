@@ -152,6 +152,9 @@ button,
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   transition: all 0.1s;
 }
+#listIcon:hover {
+  border-bottom: 0.1em solid white;
+}
 button:hover {
   transform: translateY(-3px);
   box-shadow: 0 5px 4px rgba(0, 0, 0, 0.2);
